@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>太阳神鸟今日巡守中</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <div class="aurora aurora-left"></div>
+      <div class="aurora aurora-right"></div>
+      <div class="particle-field" id="particle-field" aria-hidden="true"></div>
+
+      <main class="page">
+        <header class="topbar">
+          <div class="corner-bird" id="sunbird" role="button" tabindex="0" aria-label="点击神鸟聆听一条低语">
+            <div class="corner-bird-glow"></div>
+            <img class="corner-bird-image" src="./assets/sunbird-spin.gif" alt="转动的太阳神鸟金饰" />
+          </div>
+
+          <div class="title-block">
+            <p class="hero-kicker">BIRTHDAY PATROL</p>
+            <h1 class="hero-title">太阳神鸟今日巡守中</h1>
+            <p class="hero-subtitle">今天是你的生日，所以这一次，让光先走向你。</p>
+          </div>
+
+          <div class="top-actions">
+            <button class="primary-button" id="refresh-message">再听一句</button>
+            <button class="secondary-button" id="refresh-status">巡守更新</button>
+          </div>
+        </header>
+
+        <section class="layout">
+          <section class="left-column">
+            <section class="panel letter-panel">
+              <div class="letter-head">
+                <span class="panel-label">神鸟低语</span>
+                <button class="text-button" id="save-whisper">收藏这一句</button>
+              </div>
+
+              <div class="letter-body">
+                <p class="whisper-quote" id="whisper-quote">
+                  你偶尔抬头的时候，我也正好在看着你。
+                </p>
+              </div>
+
+              <div class="letter-foot">
+                <p class="whisper-index" id="whisper-index">第 1 句 / 120 句</p>
+                <p class="saved-whisper" id="saved-whisper">今日藏句：尚未摘录。</p>
+              </div>
+            </section>
+
+            <section class="panel fortune-panel">
+              <div class="fortune-head">
+                <div>
+                  <span class="panel-label">今日神鸟签</span>
+                  <h2>请神鸟赐签</h2>
+                </div>
+              </div>
+
+              <ol class="fortune-steps">
+                <li>请先奉上一缕今日天光。</li>
+                <li>轻摇签筒，等神鸟替你选出今日的号码。</li>
+                <li>依签号取签，展开今日的运程。</li>
+                <li>若得吉签，便将它带回家，让好运也随你回去。</li>
+                <li>若得凶签，也不必担心，把它系在神木上吧，我替你把这一点不顺留在风里。</li>
+              </ol>
+
+              <div class="fortune-shaker" id="fortune-shaker" aria-hidden="true">
+                <div class="fortune-cylinder"></div>
+                <div class="fortune-stick stick-a"></div>
+                <div class="fortune-stick stick-b"></div>
+                <div class="fortune-stick stick-c"></div>
+                <div class="fortune-drop" id="fortune-drop" hidden>
+                  <span class="fortune-drop-number" id="fortune-drop-number">01</span>
+                </div>
+              </div>
+
+              <div class="fortune-button-row">
+                <button class="primary-button fortune-button" id="fortune-step-button">奉上一缕天光</button>
+              </div>
+
+              <p class="fortune-status" id="fortune-status">摇一摇今日的风与日光，神鸟会替你挑一支签。</p>
+
+              <div class="fortune-number" id="fortune-number" hidden>
+                <span class="fortune-number-label">今日签号</span>
+                <span class="fortune-number-value" id="fortune-number-value">尚未抽签</span>
+              </div>
+
+              <div class="friend-draw-entry" id="friend-draw-entry" hidden>
+                <button class="secondary-button friend-button" id="show-friend-draw">帮朋友求签</button>
+              </div>
+
+              <div class="friend-draw" id="friend-draw" hidden>
+                <input class="friend-input" id="friend-name" type="text" maxlength="12" placeholder="输入朋友的名字" />
+                <button class="secondary-button friend-button" id="draw-friend-fortune">为朋友取签</button>
+              </div>
+
+              <div class="fortune-result" id="fortune-result" hidden>
+                <div class="fortune-result-head">
+                  <span class="fortune-owner" id="fortune-owner">为你所求</span>
+                  <span class="fortune-no" id="fortune-no">第 01 签</span>
+                  <span class="fortune-rank" id="fortune-rank">中吉</span>
+                </div>
+                <p class="fortune-title" id="fortune-title">日光入怀</p>
+                <p class="fortune-poem" id="fortune-poem">云开有时，微明先至。</p>
+                <p class="fortune-note" id="fortune-note">你今天不必急着证明什么，先把心放稳，光自然会慢慢向你靠近。</p>
+                <div class="fortune-grid">
+                  <p class="fortune-item"><span id="fortune-label-good">宜</span><span id="fortune-good">收下祝福，回一条想回的消息</span></p>
+                  <p class="fortune-item"><span id="fortune-label-avoid">忌</span><span id="fortune-avoid">把一时阴天当成结论</span></p>
+                  <p class="fortune-item"><span id="fortune-label-city">双城注</span><span id="fortune-city">若成都先放晴，这支签会更灵一点。</span></p>
+                </div>
+                <div class="fortune-actions">
+                  <button class="secondary-button fortune-action-button" id="retry-fortune">我要再抽</button>
+                  <button class="secondary-button fortune-action-button" id="accept-fortune" hidden>将好运带回家</button>
+                  <button class="secondary-button fortune-action-button" id="tie-fortune" hidden>系于神木</button>
+                  <button class="secondary-button fortune-action-button" id="back-to-self-fortune" hidden>返回我的签</button>
+                </div>
+              </div>
+
+              <div class="fortune-tree" id="fortune-tree" hidden>
+                <div class="tree-branch"></div>
+                <div class="tree-slip" id="tree-slip">
+                  <span class="tree-slip-no" id="tree-slip-no">01</span>
+                  <span class="tree-slip-rank" id="tree-slip-rank">凶</span>
+                </div>
+                <p class="fortune-tree-text" id="fortune-tree-text">这支签已经替你系在神木上了，不必把这一点不顺带回家。</p>
+              </div>
+            </section>
+          </section>
+
+          <aside class="sidebar">
+            <section class="panel info-panel">
+              <div class="panel-heading">
+                <span class="panel-label">今日上班状态</span>
+                <h2>神鸟值班播报</h2>
+              </div>
+              <p class="status-text" id="status-text">基金会发言人正在整理今日巡守日程。</p>
+              <p class="status-meta" id="status-meta">状态每 15 到 20 分钟自动轮换一次。</p>
+            </section>
+
+            <section class="panel info-panel">
+              <div class="panel-heading">
+                <span class="panel-label">巡守记录</span>
+                <h2>双城今日监听</h2>
+              </div>
+              <p class="status-text status-text-small" id="patrol-text">
+                凌晨巡守已完成，神鸟判断今天适合接受祝福。
+              </p>
+            </section>
+
+            <section class="panel info-panel weather-panel-mini">
+              <div class="panel-heading">
+                <span class="panel-label">双城天光</span>
+                <h2>成都与北京</h2>
+              </div>
+
+              <div class="city-stack">
+                <article class="city-row" id="chengdu-card">
+                  <div class="city-meta">
+                    <span class="city-name">成都</span>
+                    <span class="weather-badge" id="chengdu-badge">读取中</span>
+                  </div>
+                  <p class="city-temp" id="chengdu-temp">--°C</p>
+                  <p class="city-desc" id="chengdu-desc">神鸟正在听风。</p>
+                  <button class="weather-toggle" data-city="chengdu">展开细看</button>
+                  <div class="weather-detail" id="chengdu-detail">
+                    <p class="weather-detail-line" id="chengdu-detail-main">正在整理更细一点的天气消息。</p>
+                    <p class="weather-detail-line" id="chengdu-detail-extra">风与日光的消息正在路上。</p>
+                    <p class="weather-detail-line weather-detail-bird" id="chengdu-detail-bird">小鸟正在想一句合适的话。</p>
+                  </div>
+                </article>
+
+                <article class="city-row" id="beijing-card">
+                  <div class="city-meta">
+                    <span class="city-name">北京</span>
+                    <span class="weather-badge" id="beijing-badge">读取中</span>
+                  </div>
+                  <p class="city-temp" id="beijing-temp">--°C</p>
+                  <p class="city-desc" id="beijing-desc">光还在路上。</p>
+                  <button class="weather-toggle" data-city="beijing">展开细看</button>
+                  <div class="weather-detail" id="beijing-detail">
+                    <p class="weather-detail-line" id="beijing-detail-main">正在整理更细一点的天气消息。</p>
+                    <p class="weather-detail-line" id="beijing-detail-extra">风与日光的消息正在路上。</p>
+                    <p class="weather-detail-line weather-detail-bird" id="beijing-detail-bird">小鸟正在想一句合适的话。</p>
+                  </div>
+                </article>
+              </div>
+
+              <p class="weather-mini-brief" id="sky-brief">正在确认两座城市今天的光线情况。</p>
+            </section>
+          </aside>
+        </section>
+
+        <footer class="closing">
+          <p class="closing-text">
+            太阳神鸟出土于 2001 年 2 月 25 日。无论你在北京还是成都，神鸟都知道你的方向。
+          </p>
+        </footer>
+      </main>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
